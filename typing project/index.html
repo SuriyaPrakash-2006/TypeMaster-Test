@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Professional typing speed test with real-time analytics, WPM tracking, and detailed performance statistics">
+    <meta name="keywords" content="typing test, typing speed, WPM, words per minute, typing practice, typing game">
+    <title>TypeMaster Test - Professional Typing Speed Test</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Welcome Screen -->
+    <div id="welcome-screen" class="welcome-screen">
+        <div class="welcome-content">
+            <div class="welcome-logo">⚡</div>
+            <h1 class="welcome-title">TypeMaster Test</h1>
+            <p class="welcome-subtitle">Master your typing speed and precision</p>
+            <div class="welcome-loader">
+                <div class="loader-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="brand-icon">⚡</span>
+                <span class="brand-name">TypeMaster Test</span>
+            </div>
+            <div class="nav-stats">
+                <div class="nav-stat">
+                    <span class="nav-stat-label">Best WPM</span>
+                    <span class="nav-stat-value" id="best-wpm">0</span>
+                </div>
+                <div class="nav-stat">
+                    <span class="nav-stat-label">Tests Taken</span>
+                    <span class="nav-stat-value" id="tests-taken">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <!-- Settings Panel -->
+        <div class="settings-panel">
+            <div class="setting-group">
+                <label class="setting-label">⏱️ Time</label>
+                <div class="setting-options">
+                    <button class="setting-btn" data-time="30" id="time-30">30s</button>
+                    <button class="setting-btn active" data-time="60" id="time-60">60s</button>
+                    <button class="setting-btn" data-time="120" id="time-120">2m</button>
+                    <button class="setting-btn" data-time="180" id="time-180">3m</button>
+                    <button class="setting-btn" data-time="custom" id="time-custom">Custom</button>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <label class="setting-label">📝 Text Type</label>
+                <div class="setting-options">
+                    <button class="setting-btn active" data-texttype="quotes" id="text-quotes">Quotes</button>
+                    <button class="setting-btn" data-texttype="words" id="text-words">Words</button>
+                    <button class="setting-btn" data-texttype="code" id="text-code">Code</button>
+                    <button class="setting-btn" data-texttype="numbers" id="text-numbers">Numbers</button>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <label class="setting-label">🎯 Difficulty</label>
+                <div class="setting-options">
+                    <button class="setting-btn active" data-difficulty="easy" id="diff-easy">Easy</button>
+                    <button class="setting-btn" data-difficulty="medium" id="diff-medium">Medium</button>
+                    <button class="setting-btn" data-difficulty="hard" id="diff-hard">Hard</button>
+                    <button class="setting-btn" data-difficulty="expert" id="diff-expert">Expert</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Area (Right Side) -->
+        <div class="content-area">
+            <!-- Live Stats Bar -->
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <div class="stat-icon">⏱️</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="timer-display">60</div>
+                        <div class="stat-label">Time</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="wpm-display">0</div>
+                        <div class="stat-label">WPM</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="accuracy-display">100%</div>
+                        <div class="stat-label">Accuracy</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">❌</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="errors-display">0</div>
+                        <div class="stat-label">Errors</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="correct-display">0</div>
+                        <div class="stat-label">Correct</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+
+            <!-- Typing Area -->
+            <div class="typing-container">
+                <div class="text-display" id="text-display">
+                    <!-- Text will be dynamically inserted here -->
+                </div>
+
+                <textarea class="typing-input" id="typing-input"
+                    placeholder="Click here and start typing... (Press Shift+Enter to restart)" spellcheck="false"
+                    autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+            </div>
+
+            <!-- WPM Chart -->
+            <div class="chart-container">
+                <h3 class="chart-title">Live WPM Performance</h3>
+                <canvas id="wpm-chart"></canvas>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls">
+                <button class="restart-btn" id="restart-btn">
+                    <span class="btn-icon">🔄</span>
+                    <span class="btn-text">Restart Test</span>
+                    <span class="btn-hint">Shift + Enter</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Modal -->
+    <div class="modal hidden" id="results-modal">
+        <div class="modal-overlay" id="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">×</button>
+
+            <h2 class="modal-title">🎉 Test Complete!</h2>
+
+            <div class="results-summary">
+                <div class="result-card primary">
+                    <div class="result-value" id="final-wpm">0</div>
+                    <div class="result-label">Words Per Minute</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-value" id="final-accuracy">100%</div>
+                    <div class="result-label">Accuracy</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-value" id="final-correct">0</div>
+                    <div class="result-label">Correct Chars</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-value" id="final-errors">0</div>
+                    <div class="result-label">Errors</div>
+                </div>
+            </div>
+
+            <div class="results-details">
+                <div class="detail-section">
+                    <h4 class="detail-title">⚡ Fastest Characters</h4>
+                    <div class="detail-content" id="fastest-chars">-</div>
+                </div>
+                <div class="detail-section">
+                    <h4 class="detail-title">🐌 Slowest Characters</h4>
+                    <div class="detail-content" id="slowest-chars">-</div>
+                </div>
+                <div class="detail-section">
+                    <h4 class="detail-title">❌ Most Missed Keys</h4>
+                    <div class="detail-content" id="missed-keys">-</div>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="action-btn primary" id="try-again-btn">
+                    <span class="btn-icon">🚀</span>
+                    <span class="btn-text">Try Again</span>
+                </button>
+                <button class="action-btn secondary" id="share-btn">
+                    <span class="btn-icon">📤</span>
+                    <span class="btn-text">Share Results</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-info">
+                <div class="footer-logo">
+                    <span class="brand-icon">⚡</span>
+                    <span class="brand-name">TypeMaster Test</span>
+                </div>
+                <p class="footer-description">
+                    The ultimate platform to master your typing speed and precision. Practice with diverse texts and
+                    track your progress in real-time.
+                </p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-link-group">
+                    <h4 class="footer-link-title">Platform</h4>
+                    <a href="legal/about-us.html" class="footer-link">About Us</a>
+                    <a href="legal/contact-us.html" class="footer-link">Contact Us</a>
+                </div>
+                <div class="footer-link-group">
+                    <h4 class="footer-link-title">Legal</h4>
+                    <a href="legal/privacy-policy.html" class="footer-link">Privacy Policy</a>
+                    <a href="legal/terms-and-conditions.html" class="footer-link">Terms & Conditions</a>
+                    <a href="legal/disclaimer.html" class="footer-link">Disclaimer</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 TypeMaster Test. All rights reserved.</p>
+            <p>Designed for speed and precision.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
